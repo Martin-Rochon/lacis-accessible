@@ -5,62 +5,70 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lacis – Version accessible</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Josefin+Sans:wght@600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#f4f4f4);--soft:light-dark(#f1f1f1,#222222);--line:light-dark(#111111,#f4f4f4);--muted:light-dark(#4a4a4a,#c8c8c8);--fs:19px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--noir:#000;--creme:#FFF5EC;--terre:#B5533C;--gris-c:#5C5148;--gris-n:#C9BBAE;--fs:19px;--display:'Josefin Sans','Atkinson Hyperlegible',Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 'Atkinson Hyperlegible',Arial,sans-serif;overflow-x:clip}
-html{scroll-padding-top:80px}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--noir);color:var(--creme);font:var(--fs)/1.6 'Atkinson Hyperlegible',Arial,sans-serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:3px}
-:focus-visible{outline:4px solid #f1891a;outline-offset:3px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--bg);padding:12px;z-index:9}
-header.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#111;color:#fff}
-.hero .txt{padding:48px clamp(16px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:16px}
-.hero .logo{font-size:56px;font-weight:700;letter-spacing:.02em;line-height:1;margin:0}
-.hero .by{font-size:22px;margin:0}
-.hero p{margin:0;max-width:34em}
-.hero img{width:100%;height:100%;min-height:320px;object-fit:cover;display:block}
-nav{position:sticky;top:0;background:var(--bg);border-bottom:3px solid var(--line);z-index:5}
-nav .in{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-nav .links{display:flex;flex-wrap:wrap;gap:8px}
-nav a,button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:3px solid var(--line);background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
-nav a[aria-current=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;box-shadow:0 0 0 7px var(--terre)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--creme);color:var(--noir);padding:12px;z-index:9}
+.bandeau{background:var(--creme);color:var(--noir);text-align:center;padding:14px 16px;font-family:var(--display);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:15px}
+header.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-bottom:1px solid var(--creme)}
+.hero .txt{padding:56px clamp(16px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.hero h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(44px,7vw,84px);line-height:.95;margin:0;letter-spacing:.01em}
+.hero .dates{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:22px;letter-spacing:.04em;margin:0}
+.hero p{margin:0;max-width:32em}
+.hero img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block;border-left:1px solid var(--creme)}
+nav{position:sticky;top:0;background:var(--noir);border-bottom:1px solid var(--creme);z-index:5}
+nav .in{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+nav .links{display:flex;flex-wrap:wrap;gap:10px}
+nav a,button{font:inherit;font-weight:700;min-height:44px;padding:8px 22px;border:2px solid var(--creme);border-radius:999px;background:transparent;color:var(--creme);display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+nav a:hover,button:hover:not(:disabled){background:var(--creme);color:var(--noir)}
+nav a[aria-current=true]{background:var(--terre);border-color:var(--terre);color:var(--creme)}
 .taille{display:flex;gap:8px;align-items:center}
-main{max-width:1000px;margin:0 auto;padding:16px}
-section.part{padding:40px 0;border-bottom:3px solid var(--line)}
-h2{font-size:2em;line-height:1.1;margin:0 0 16px}
-h3{font-size:1.35em;line-height:1.2;margin:32px 0 8px}
+section.part{padding:64px 16px;border-bottom:1px solid var(--creme)}
+section.part>.in{max-width:1000px;margin:0 auto}
+section.clair{background:var(--creme);color:var(--noir)}
+section.clair :focus-visible{outline-color:var(--noir)}
+h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(34px,4.5vw,54px);line-height:1.05;margin:0 0 24px;letter-spacing:.01em}
+h3{font-family:var(--display);font-weight:700;font-size:1.45em;line-height:1.2;margin:40px 0 10px}
+.falc h3{padding-top:14px;border-top:1px solid var(--noir)}
 .falc p{margin:0 0 4px}
 .falc .bloc{margin-bottom:18px}
-.falc b{text-decoration:underline;text-decoration-thickness:2px}
+.falc b{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--terre)}
 .falc ol,.falc ul{margin:4px 0 18px;padding-left:1.4em}
-.piste{border:3px solid var(--line);padding:24px;margin:24px 0}
+.piste{border:1px solid var(--creme);padding:28px;margin:28px 0}
 .piste h3{margin-top:0}
-.duree{color:var(--muted);margin:0 0 12px}
-.lecteur{background:var(--soft);padding:16px;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.lecteur .etat{color:var(--muted)}
+.duree{color:var(--gris-n);margin:0 0 14px}
+.lecteur{border-top:1px solid var(--gris-n);border-bottom:1px solid var(--gris-n);padding:16px 0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.lecteur .etat{color:var(--gris-n)}
 .lecteur audio{width:100%;max-width:560px}
+.lecteur button:disabled{opacity:1;border-color:var(--gris-n);color:var(--gris-n);cursor:not-allowed}
 .piste p{margin:0 0 14px;max-width:42em}
 .fig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:16px 0}
 .fig img{width:100%;height:auto;display:block}
-.fig figcaption,.legende{font-size:.85em;color:var(--muted)}
-.note{border-left:6px solid #f1891a;padding:8px 16px;background:var(--soft);font-size:.9em;margin:16px 0}
-.pratique{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.pratique div{background:var(--soft);padding:16px}
-footer{max-width:1000px;margin:0 auto;padding:32px 16px;color:var(--muted);font-size:.85em}
-@media(max-width:760px){header.hero{grid-template-columns:1fr}.hero img{min-height:220px;max-height:300px}.fig{grid-template-columns:1fr}}
+.fig figcaption,.legende{font-size:.85em;color:var(--gris-n)}
+.note{border-left:4px solid var(--terre);padding:10px 18px;font-size:.9em;margin:0 0 32px;max-width:1000px}
+.demo{background:var(--noir);padding:24px 16px;border-bottom:1px solid var(--creme)}.demo .note{margin:0 auto}
+.clair .note{color:var(--noir)}
+.pratique{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:1px solid var(--noir);border-left:1px solid var(--noir)}
+.pratique div{padding:20px 24px;border-right:1px solid var(--noir);border-bottom:1px solid var(--noir)}
+.pratique h3{margin-top:0}
+footer{max-width:1000px;margin:0 auto;padding:32px 16px;color:var(--gris-n);font-size:.85em}
+@media(max-width:760px){nav{position:static}nav a,button{padding:6px 16px}header.hero{grid-template-columns:1fr}.hero img{min-height:220px;max-height:320px;border-left:0;border-top:1px solid var(--creme)}.fig{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
+<div class="bandeau">Le Bon Marché Rive Gauche · Version accessible</div>
 <header class="hero">
 <div class="txt">
-<p class="logo">LACIS</p>
-<p class="by">Georges Rousse</p>
-<p>Exposition au Bon Marché Rive Gauche, du 9 janvier au 21 février 2027.</p>
-<p><b>Version accessible :</b> le texte facile à lire et l’audiodescription des œuvres.</p>
+<h1>« Lacis » par Georges Rousse</h1>
+<p class="dates">Du 9 janvier au 21 février 2027</p>
+<p>Le texte facile à lire et l’audiodescription des œuvres de l’exposition.</p>
 </div>
 <img src="lune.jpg" alt="Sous les verrières du Bon Marché, un cube de tubes noirs dessine une pleine Lune blanche au-dessus des escaliers roulants.">
 </header>
@@ -78,10 +86,10 @@ footer{max-width:1000px;margin:0 auto;padding:32px 16px;color:var(--muted);font-
 </div>
 </nav>
 <main id="contenu">
+<div class="demo"><p class="note">Maquette de démonstration Okeenea, pour validation. Textes en version 1, à relire par des personnes concernées et à valider par Le Bon Marché et l’artiste. La piste 1 est en ligne (voix de synthèse) ; les pistes 2 à 4 seront ajoutées ensuite.</p></div>
 
-<p class="note">Maquette de démonstration Okeenea, pour validation. Textes en version 1, à relire par des personnes concernées et à valider par Le Bon Marché et l’artiste. La piste 1 est en ligne (voix de synthèse) ; les pistes 2 à 4 seront ajoutées ensuite.</p>
 
-<section class="part falc" id="falc" lang="fr">
+<section class="part falc clair" id="falc" lang="fr"><div class="in">
 <h2>L’exposition en facile à lire</h2>
 
 <h3>L’exposition « Lacis »</h3>
@@ -187,9 +195,9 @@ footer{max-width:1000px;margin:0 auto;padding:32px 16px;color:var(--muted);font-
 <p>Il permet de voir plus haut.</p>
 </div>
 <p class="note">À ajuster selon la décision du Bon Marché : où trouver le périscope (fixe au point de vue ou en prêt).</p>
-</section>
+</div></section>
 
-<section class="part" id="audio">
+<section class="part" id="audio"><div class="in">
 <h2>Audiodescription</h2>
 <p>4 pistes à écouter pendant la visite. Le texte de chaque piste est écrit en dessous.</p>
 
@@ -251,16 +259,16 @@ footer{max-width:1000px;margin:0 auto;padding:32px 16px;color:var(--muted);font-
 <p>Près des points de vue, vous trouverez le croquis préparatoire et la photographie finale. Au restaurant Primo Piano, à cet étage, d’autres croquis de l’artiste racontent la naissance de l’exposition.</p>
 <p>Merci de votre visite.</p>
 </article>
-</section>
+</div></section>
 
-<section class="part" id="pratique">
+<section class="part clair" id="pratique"><div class="in">
 <h2>Infos pratiques</h2>
 <div class="pratique">
-<div><h3 style="margin-top:0">Adresse</h3><p>Le Bon Marché Rive Gauche<br>24, rue de Sèvres<br>75007 Paris</p></div>
-<div><h3 style="margin-top:0">Horaires</h3><p>Du lundi au samedi, de 10 h à 19 h 45.<br>Le dimanche, de 11 h à 19 h 45.</p></div>
-<div><h3 style="margin-top:0">Sur place</h3><p>Périscope, loupe, casque et siège : demandez aux médiateurs.<br>Téléphone : 01 44 39 80 00</p></div>
+<div><h3>Adresse</h3><p>Le Bon Marché Rive Gauche<br>24, rue de Sèvres<br>75007 Paris</p></div>
+<div><h3>Horaires</h3><p>Du lundi au samedi, de 10 h à 19 h 45.<br>Le dimanche, de 11 h à 19 h 45.</p></div>
+<div><h3>Sur place</h3><p>Périscope, loupe, casque et siège : demandez aux médiateurs.<br>Téléphone : 01 44 39 80 00</p></div>
 </div>
-</section>
+</div></section>
 </main>
 <footer>
 <p>Textes et audiodescription : Okeenea, pour Le Bon Marché Rive Gauche. Visuels © Georges Rousse, Adagp Paris 2027.</p>
