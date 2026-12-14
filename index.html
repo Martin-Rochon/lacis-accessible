@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lacis – Version accessible</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#f4f4f4);--soft:light-dark(#f1f1f1,#222222);--line:light-dark(#111111,#f4f4f4);--muted:light-dark(#4a4a4a,#c8c8c8);--fs:19px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 'Atkinson Hyperlegible',Arial,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:4px solid #f1891a;outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--bg);padding:12px;z-index:9}
+header.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#111;color:#fff}
+.hero .txt{padding:48px clamp(16px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.hero .logo{font-size:56px;font-weight:700;letter-spacing:.02em;line-height:1;margin:0}
+.hero .by{font-size:22px;margin:0}
+.hero p{margin:0;max-width:34em}
+.hero img{width:100%;height:100%;min-height:320px;object-fit:cover;display:block}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:3px solid var(--line);z-index:5}
+nav .in{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+nav .links{display:flex;flex-wrap:wrap;gap:8px}
+nav a,button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:3px solid var(--line);background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+nav a[aria-current=true]{background:var(--ink);color:var(--bg)}
+.taille{display:flex;gap:8px;align-items:center}
+main{max-width:1000px;margin:0 auto;padding:16px}
+section.part{padding:40px 0;border-bottom:3px solid var(--line)}
+h2{font-size:2em;line-height:1.1;margin:0 0 16px}
+h3{font-size:1.35em;line-height:1.2;margin:32px 0 8px}
+.falc p{margin:0 0 4px}
+.falc .bloc{margin-bottom:18px}
+.falc b{text-decoration:underline;text-decoration-thickness:2px}
+.falc ol,.falc ul{margin:4px 0 18px;padding-left:1.4em}
+.piste{border:3px solid var(--line);padding:24px;margin:24px 0}
+.piste h3{margin-top:0}
+.duree{color:var(--muted);margin:0 0 12px}
+.lecteur{background:var(--soft);padding:16px;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.lecteur .etat{color:var(--muted)}
+.lecteur audio{width:100%;max-width:560px}
+.piste p{margin:0 0 14px;max-width:42em}
+.fig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:16px 0}
+.fig img{width:100%;height:auto;display:block}
+.fig figcaption,.legende{font-size:.85em;color:var(--muted)}
+.note{border-left:6px solid #f1891a;padding:8px 16px;background:var(--soft);font-size:.9em;margin:16px 0}
+.pratique{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.pratique div{background:var(--soft);padding:16px}
+footer{max-width:1000px;margin:0 auto;padding:32px 16px;color:var(--muted);font-size:.85em}
+@media(max-width:760px){header.hero{grid-template-columns:1fr}.hero img{min-height:220px;max-height:300px}.fig{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="hero">
+<div class="txt">
+<p class="logo">LACIS</p>
+<p class="by">Georges Rousse</p>
+<p>Exposition au Bon Marché Rive Gauche, du 9 janvier au 21 février 2027.</p>
+<p><b>Version accessible :</b> le texte facile à lire et l’audiodescription des œuvres.</p>
+</div>
+<img src="lune.jpg" alt="Sous les verrières du Bon Marché, un cube de tubes noirs dessine une pleine Lune blanche au-dessus des escaliers roulants.">
+</header>
+<nav aria-label="Sections de la page">
+<div class="in">
+<div class="links">
+<a href="#falc" data-s="falc">Facile à lire</a>
+<a href="#audio" data-s="audio">Audiodescription</a>
+<a href="#pratique" data-s="pratique">Infos pratiques</a>
+</div>
+<div class="taille" role="group" aria-label="Taille du texte">
+<button type="button" id="moins" aria-label="Réduire la taille du texte">A−</button>
+<button type="button" id="plus" aria-label="Agrandir la taille du texte">A+</button>
+</div>
+</div>
+</nav>
+<main id="contenu">
+
+<p class="note">Maquette de démonstration Okeenea, pour validation. Textes en version 1, à relire par des personnes concernées et à valider par Le Bon Marché et l’artiste. La piste 1 est en ligne (voix de synthèse) ; les pistes 2 à 4 seront ajoutées ensuite.</p>
+
+<section class="part falc" id="falc" lang="fr">
+<h2>L’exposition en facile à lire</h2>
+
+<h3>L’exposition « Lacis »</h3>
+<div class="bloc">
+<p>Georges Rousse est un artiste français.</p>
+<p>Il fait de la peinture, du dessin et de la photo.</p>
+<p>Le Bon Marché invite Georges Rousse pour une exposition.</p>
+<p>L’exposition s’appelle « Lacis ».</p>
+<p>Un <b>lacis</b>, c’est un ensemble de fils ou de tubes mélangés.</p>
+<p>L’exposition a lieu du 9 janvier au 21 février 2027.</p>
+</div>
+
+<h3>Le thème : la Lune</h3>
+<div class="bloc">
+<p>Le thème de l’exposition est la Lune.</p>
+<p>Il y a 12 œuvres.</p>
+<p>Les œuvres sont des <b>anamorphoses</b>.</p>
+<p>Une anamorphose est une image cachée.</p>
+<p>Vous voyez l’image seulement depuis un endroit précis.</p>
+<p>Cet endroit s’appelle le <b>point de vue</b>.</p>
+<p>Un cercle sur le sol montre le point de vue.</p>
+</div>
+<p>Comment voir une œuvre ?</p>
+<ol>
+<li>Cherchez le cercle sur le sol.</li>
+<li>Mettez-vous dans le cercle.</li>
+<li>Regardez l’œuvre.</li>
+<li>Un rond apparaît : c’est une Lune.</li>
+</ol>
+<div class="bloc">
+<p>Si vous bougez, la Lune disparaît.</p>
+<p>C’est normal : c’est le jeu de l’œuvre.</p>
+</div>
+<p>Les œuvres sont dans 3 endroits :</p>
+<ul>
+<li>les vitrines de la rue de Sèvres,</li>
+<li>le 1er étage du magasin,</li>
+<li>le 2e étage du magasin.</li>
+</ul>
+
+<h3>Les vitrines de la rue de Sèvres</h3>
+<div class="bloc">
+<p>Les vitrines sont dehors, le long de la rue de Sèvres.</p>
+<p>Il y a 8 vitrines.</p>
+<p>Dans chaque vitrine, il y a des tubes en métal noir.</p>
+<p>Les tubes semblent mélangés.</p>
+<p>Depuis le point de vue, une forme blanche apparaît.</p>
+<p>C’est la Lune.</p>
+</div>
+<div class="bloc">
+<p>Pendant un mois, la Lune change de forme.</p>
+<p>On appelle ces formes les <b>phases de la Lune</b>.</p>
+<p>La Lune peut être ronde.</p>
+<p>Elle peut être coupée en 2, comme un demi-cercle.</p>
+<p>Elle peut être fine, comme un croissant.</p>
+<p>Chaque vitrine montre une phase de la Lune.</p>
+</div>
+
+<h3>Le 1er étage</h3>
+<div class="bloc">
+<p>Au centre du magasin, le toit est en verre.</p>
+<p>Sous ce toit, il y a 2 très grands cubes.</p>
+<p>Les cubes sont faits de tubes noirs.</p>
+<p>Ils sont accrochés en hauteur, à côté des escaliers roulants.</p>
+</div>
+<div class="bloc">
+<p>Allez au 1er étage.</p>
+<p>Cherchez le cercle sur le sol.</p>
+<p>Depuis ce cercle, vous voyez 2 grands ronds blancs.</p>
+<p>Ils ressemblent à la pleine Lune.</p>
+<p>Autour de chaque Lune, il y a un <b>halo</b>.</p>
+<p>Un halo est une lumière autour de la Lune.</p>
+</div>
+
+<h3>Le 2e étage</h3>
+<div class="bloc">
+<p>Au 2e étage, l’artiste a créé un faux magasin.</p>
+<p>Tout est peint en blanc et en noir :</p>
+<p>les meubles, les étagères, les livres et les vêtements.</p>
+<p>Vous pouvez marcher dans l’œuvre.</p>
+</div>
+<div class="bloc">
+<p>Il y a 2 cercles sur le sol.</p>
+<p>Depuis ces cercles, vous voyez 2 ronds noirs.</p>
+<p>Ce sont des <b>éclipses</b> de Lune.</p>
+<p>Pendant une éclipse, la Lune passe dans l’ombre de la Terre.</p>
+<p>La Lune devient sombre.</p>
+</div>
+<div class="bloc">
+<p>Vous entendez aussi de la musique.</p>
+<p>Cette musique s’appelle « La Symphonie Lunaire ».</p>
+<p>Julie Rousse a créé cette musique.</p>
+<p>Julie Rousse est la fille de Georges Rousse.</p>
+</div>
+
+<h3>Pour voir les œuvres</h3>
+<div class="bloc">
+<p>Les points de vue sont à 1 mètre 50 de hauteur.</p>
+<p>Vous êtes en fauteuil roulant ?</p>
+<p>Vous êtes petit ?</p>
+<p>Utilisez le <b>périscope</b>.</p>
+<p>Un périscope est un tube avec des miroirs.</p>
+<p>Il permet de voir plus haut.</p>
+</div>
+<p class="note">À ajuster selon la décision du Bon Marché : où trouver le périscope (fixe au point de vue ou en prêt).</p>
+</section>
+
+<section class="part" id="audio">
+<h2>Audiodescription</h2>
+<p>4 pistes à écouter pendant la visite. Le texte de chaque piste est écrit en dessous.</p>
+
+<article class="piste" id="piste-1">
+<h3>Piste 1 : introduction</h3>
+<p class="duree">2 minutes. À écouter avant la visite.</p>
+<div class="lecteur"><audio controls preload="metadata" src="piste1.mp3" aria-label="Piste 1 : introduction, 2 minutes">Votre navigateur ne lit pas l’audio. Le texte de la piste est écrit ci-dessous.</audio></div>
+<p>Bienvenue au Bon Marché Rive Gauche, pour l’exposition « Lacis » de Georges Rousse, du 9 janvier au 21 février 2027.</p>
+<p>Georges Rousse est un artiste français, né à Paris en 1947. Il est à la fois peintre, dessinateur, bâtisseur et photographe. Depuis plus de quarante ans, il investit des lieux, souvent abandonnés ou en travaux, et y peint des formes géométriques simples : un carré, un cercle, un triangle.</p>
+<p>Mais ces formes ont une particularité. Elles ne sont pas peintes sur un mur plat. Elles sont éclatées en morceaux, sur des surfaces qui se trouvent à des distances différentes : un pilier, le sol, un tissu, une poutre. Quand on se promène dans l’espace, on ne voit que des fragments de peinture, sans lien entre eux. Et puis, depuis un seul endroit, tous les morceaux s’alignent. La forme apparaît, nette, comme dessinée dans le vide. Ce procédé s’appelle une anamorphose.</p>
+<p>Cet endroit unique, c’est le point de vue de l’appareil photo de l’artiste. Georges Rousse construit chaque œuvre en regardant à travers son objectif. Puis il la photographie. La photographie est pour lui l’œuvre finale.</p>
+<p>Au Bon Marché, le thème choisi est la Lune. L’exposition rend hommage au mois du Blanc, une tradition lancée par les fondateurs du magasin, Aristide et Marguerite Boucicaut. Le titre, « Lacis », désigne un réseau de fils entrecroisés, comme les tubes métalliques qui portent les œuvres.</p>
+<p>L’exposition compte 12 œuvres, dans 3 lieux. Huit dans les vitrines de la rue de Sèvres, à l’extérieur. Deux au premier étage, sous les verrières centrales. Et deux dans l’espace d’exposition du deuxième étage.</p>
+<p>Chaque point de vue est marqué au sol par un cercle. Il est prévu pour un regard situé à 1 mètre 50 de hauteur. Si vous êtes assis ou en fauteuil roulant, un périscope est à votre disposition. Les médiateurs peuvent aussi vous accompagner jusqu’aux points de vue.</p>
+<p>Une piste vous attend pour chacun des 3 lieux. Bonne visite.</p>
+</article>
+
+<article class="piste" id="piste-2">
+<h3>Piste 2 : les vitrines de la rue de Sèvres</h3>
+<p class="duree">Environ 3 minutes. À écouter sur le trottoir, devant les vitrines.</p>
+<div class="lecteur"><button type="button" disabled>Écouter</button><span class="etat">Enregistrement à venir</span></div>
+<figure class="fig"><img src="vitrine.jpg" alt="Croquis à l’aquarelle d’une vitrine : un quartier de Lune blanc pris dans un réseau de tubes noirs."><figcaption>Croquis préparatoire pour une vitrine. © Georges Rousse, Adagp Paris 2027.</figcaption></figure>
+<p>Vous êtes rue de Sèvres, le long de la façade du Bon Marché. Huit vitrines se suivent, de tailles différentes. Georges Rousse dit qu’il y a vu une séquence de cinéma, image après image. Il a choisi d’y raconter le temps qui passe, à travers le cycle de la Lune.</p>
+<p>Chaque vitrine est plongée dans le noir. Le fond, les parois et le sol sont noirs. Dans cet espace sombre, une structure de tubes métalliques noirs occupe tout le volume, comme un échafaudage démonté et remonté au hasard. Les tubes partent dans tous les sens : certains à l’horizontale, d’autres en diagonale, d’autres encore plantés vers l’avant, vers la vitre. Sur certains tubes, des morceaux de peinture blanche. Ailleurs, un tissu blanc plissé, ou une chemise blanche tendue entre deux barres.</p>
+<p>Vu de côté, tout cela ne forme rien. Des traits blancs épars sur un enchevêtrement noir.</p>
+<p>Mais au sol, sur le trottoir, un cercle marque le point de vue de chaque vitrine. Placez-vous dans ce cercle, le regard à hauteur d’adulte debout. Les fragments blancs se rejoignent alors. Une Lune apparaît, d’un blanc lumineux, comme découpée dans le noir. Les tubes noirs passent devant elle et la traversent, comme des branches devant la Lune un soir d’hiver.</p>
+<p>D’une vitrine à l’autre, la Lune change de forme. Ce sont les 8 phases du cycle lunaire. La nouvelle Lune, presque invisible. Le premier croissant, un mince arc de lumière. Le premier quartier, une demi-Lune bien nette. La Lune gibbeuse croissante, presque ronde. La pleine Lune, un disque entier. Puis la Lune décroît : gibbeuse décroissante, dernier quartier, et enfin le dernier croissant.</p>
+<p>En marchant le long de la façade, vous parcourez ainsi un mois entier en quelques minutes.</p>
+<p>Ces vitrines annoncent ce qui vous attend à l’intérieur. Au premier étage, les mêmes tubes noirs dessinent deux pleines Lunes monumentales. Au deuxième étage, la Lune devient noire. Entrez par la porte principale, au 24 rue de Sèvres.</p>
+</article>
+
+<article class="piste" id="piste-3">
+<h3>Piste 3 : le 1er étage, sous les verrières</h3>
+<p class="duree">Environ 3 minutes. À écouter au 1er étage, près des points de vue.</p>
+<div class="lecteur"><button type="button" disabled>Écouter</button><span class="etat">Enregistrement à venir</span></div>
+<p>Vous êtes au premier étage, au cœur du magasin. Devant vous s’ouvre le grand vide central, sur toute la hauteur du bâtiment. Tout en haut, des verrières laissent entrer la lumière du jour. Au centre, les célèbres escaliers roulants dessinés par Andrée Putman se croisent en X, d’un étage à l’autre. En bas, au rez-de-chaussée, l’espace de la parfumerie.</p>
+<p>De part et d’autre des escaliers roulants, Georges Rousse a suspendu deux immenses cubes. Chacun mesure environ 7 mètres de côté. Ils flottent à 3 mètres au-dessus du sol du rez-de-chaussée. Ces cubes ne sont pas pleins : ce sont des cages faites d’un quadrillage très dense de tubes métalliques noirs, verticaux et horizontaux. On voit à travers, comme à travers un échafaudage géant. Côté rue de Sèvres, le cube fait face aux escaliers. Côté rue de Babylone, il est posé de biais.</p>
+<p>En marchant autour, vous voyez sur les tubes des segments peints en blanc, dispersés, sans ordre apparent. Entre les escaliers roulants, un grand cercle de tissu blanc est tendu. Tout cela semble sans rapport.</p>
+<p>Cherchez maintenant le cercle marqué au sol. C’est le point de vue. Placez-vous dedans, le regard à 1 mètre 50.</p>
+<p>Les segments blancs s’alignent. Ils dessinent un cercle parfait, immense, qui semble suspendu dans l’air au milieu de la cage noire. Le tissu blanc vient le remplir au centre. Autour, une couronne plus claire forme un halo, comme la lumière qui entoure la Lune par une nuit de givre. C’est une pleine Lune, posée sur le réseau noir des tubes.</p>
+<p>Faites un pas de côté : la Lune se brise en morceaux. Revenez dans le cercle : elle se reforme.</p>
+<p>Il y a deux Lunes, une de chaque côté des escaliers, chacune avec son propre point de vue. Georges Rousse aime les escaliers, qu’il voit comme des lieux où se rencontrent la verticale et l’horizontale. Celui-ci, dit-il, a en plus la qualité d’être monumental et croisé.</p>
+<p>Près des points de vue, vous trouverez le croquis à l’aquarelle de l’artiste et la photographie finale de l’œuvre. Le catalogue et le leporello, un petit livre de croquis plié en accordéon, sont disponibles ici.</p>
+<p>Pour la suite, rejoignez le deuxième étage, où la Lune devient noire.</p>
+</article>
+
+<article class="piste" id="piste-4">
+<h3>Piste 4 : le 2e étage, les Lunes noires</h3>
+<p class="duree">Environ 3 minutes. À écouter à l’entrée de l’espace d’exposition.</p>
+<div class="lecteur"><button type="button" disabled>Écouter</button><span class="etat">Enregistrement à venir</span></div>
+<figure class="fig"><img src="etage2.jpg" alt="Croquis à l’aquarelle du 2e étage : un grand cercle noir sur des étagères et du mobilier blancs."><figcaption>Croquis préparatoire pour le 2e étage. © Georges Rousse, Adagp Paris 2027.</figcaption></figure>
+<p>Vous entrez dans l’espace d’exposition du deuxième étage. Ici, Georges Rousse a transformé un espace de vente en un faux magasin, entièrement en noir et blanc. Il a réutilisé le mobilier d’une exposition précédente du Bon Marché : des étagères, des tables, des portants.</p>
+<p>Au centre, une grande étagère partage l’espace en deux. D’un côté, une librairie : des rayonnages remplis de livres. De l’autre, un rayon de vêtements : des sweat-shirts pliés et suspendus. Tout est peint en blanc, les livres comme les vêtements et le mobilier. Un décor immaculé, silencieux, comme recouvert de neige.</p>
+<p>Vous pouvez circuler librement entre les meubles. En avançant, vous remarquez des zones peintes en noir, éparpillées : le dos d’un livre, la manche d’un vêtement, le bord d’une étagère. Comme des taches d’ombre sans logique.</p>
+<p>Deux cercles au sol marquent les points de vue. Placez-vous dans l’un d’eux, le regard à 1 mètre 50.</p>
+<p>Toutes les zones noires se rassemblent en un disque noir parfait, immense, qui monte du sol jusqu’au plafond. Il semble flotter devant les étagères blanches, comme un trou dans l’espace. C’est une Lune noire, une éclipse : le moment où la Lune passe dans l’ombre de la Terre et s’éteint. Après les pleines Lunes blanches du premier étage, l’artiste inverse tout : la Lune devient sombre, et c’est le décor qui brille.</p>
+<p>Depuis le second point de vue, une deuxième Lune noire apparaît, sur l’autre moitié du magasin.</p>
+<p>Tout autour de vous, une musique se déplace dans l’espace. C’est « La Symphonie Lunaire », composée pour l’exposition par Julie Rousse, artiste sonore et fille de Georges Rousse. Elle est diffusée par 14 haut-parleurs répartis dans la pièce. Elle dure une heure, se déploie, s’éloigne puis revient, comme les cycles de la Lune.</p>
+<p>Près des points de vue, vous trouverez le croquis préparatoire et la photographie finale. Au restaurant Primo Piano, à cet étage, d’autres croquis de l’artiste racontent la naissance de l’exposition.</p>
+<p>Merci de votre visite.</p>
+</article>
+</section>
+
+<section class="part" id="pratique">
+<h2>Infos pratiques</h2>
+<div class="pratique">
+<div><h3 style="margin-top:0">Adresse</h3><p>Le Bon Marché Rive Gauche<br>24, rue de Sèvres<br>75007 Paris</p></div>
+<div><h3 style="margin-top:0">Horaires</h3><p>Du lundi au samedi, de 10 h à 19 h 45.<br>Le dimanche, de 11 h à 19 h 45.</p></div>
+<div><h3 style="margin-top:0">Sur place</h3><p>Périscope, loupe, casque et siège : demandez aux médiateurs.<br>Téléphone : 01 44 39 80 00</p></div>
+</div>
+</section>
+</main>
+<footer>
+<p>Textes et audiodescription : Okeenea, pour Le Bon Marché Rive Gauche. Visuels © Georges Rousse, Adagp Paris 2027.</p>
+</footer>
+<script>
+{
+const r=document.documentElement;let fs=19;
+try{const s=localStorage.getItem('lacis-fs');if(s)fs=+s}catch(e){}
+const set=v=>{fs=Math.max(16,Math.min(30,v));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem('lacis-fs',fs)}catch(e){}};
+set(fs);
+document.getElementById('plus').addEventListener('click',()=>set(fs+2));
+document.getElementById('moins').addEventListener('click',()=>set(fs-2));
+const links=[...document.querySelectorAll('nav a[data-s]')];
+const mark=()=>{const h=location.hash.slice(1);links.forEach(a=>a.setAttribute('aria-current',a.dataset.s===h?'true':'false'))};
+addEventListener('hashchange',mark);mark();
+}
+</script>
+</body>
+</html>
